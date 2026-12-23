@@ -133,6 +133,10 @@ alternative offers).
 - Use a fine-grained GitHub token scoped to this repo with only *Contents: Read and write*.
 - In `npm run dev` without GitHub settings, saves write the local JSON files instead.
 - The official `signupUrl` is not editable in the panel (the link guard keeps it clean).
+- **Notify search engines (IndexNow):** a button in `/admin` sends every sitemap URL to
+  IndexNow (Bing, which feeds Microsoft Copilot, plus Yandex, Naver, Seznam and Yep). The key
+  is public by design and is served from `public/<key>.txt`; it lives in `src/lib/indexnow.ts`.
+  Google does not use IndexNow. Click it after a rebuild with new or changed pages.
 
 ## SEO
 
