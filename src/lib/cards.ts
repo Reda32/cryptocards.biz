@@ -57,3 +57,11 @@ export async function getCompareCards(): Promise<CompareCard[]> {
     return toCompareCard(card, community?.data.score ?? null);
   });
 }
+
+/** The most recent `lastVerified` among the given cards, for "last updated" stamps. */
+export function latestVerified(cards: Card[]): Date | undefined {
+  return cards.reduce<Date | undefined>(
+    (latest, card) => (!latest || card.data.lastVerified > latest ? card.data.lastVerified : latest),
+    undefined,
+  );
+}

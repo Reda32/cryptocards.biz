@@ -4,7 +4,7 @@ import BaseLayout from '@/components/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import CardSummaryRow from '@/components/CardSummaryRow.astro';
 import Disclosure from '@/components/Disclosure.astro';
-import { getAllCards, getAllCommunities } from '@/lib/cards';
+import { formatDate, getAllCards, getAllCommunities, latestVerified } from '@/lib/cards';
 import { TOPICS, topicBySlug, topicsForCards } from '@/lib/topics';
 
 export async function getStaticPaths() {
@@ -21,6 +21,7 @@ if (!topic) throw new Error(`Unknown topic: ${topicSlug}`);
 const [cards, communities] = await Promise.all([getAllCards(), getAllCommunities()]);
 const allMatches = cards.filter(topic.filter);
 const matches = allMatches.slice(0, 12);
+const updated = latestVerified(matches);
 const others = cards.filter((c) => !allMatches.includes(c)).slice(0, 6);
 const scoreFor = (slug: string) =>
   communities.find((c) => c.data.cardSlug === slug)?.data.score ?? null;
@@ -29,6 +30,7 @@ const scoreFor = (slug: string) =>
 <BaseLayout
   title={`${topic.title} (2026)`}
   description={topic.description}
+  modifiedTime={updated}
 >
   <Breadcrumbs
     items={[
@@ -43,6 +45,11 @@ const scoreFor = (slug: string) =>
         {topic.title}
       </h1>
       <p class="mt-3 max-w-3xl text-slate-600 dark:text-slate-300">{topic.intro}</p>
+      {
+        updated && (
+          <p class="mt-3 text-xs text-slate-400">Last updated {formatDate(updated)}</p>
+        )
+      }
     </header>
 
     <Disclosure />

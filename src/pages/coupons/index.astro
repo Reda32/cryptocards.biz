@@ -3,9 +3,10 @@ import BaseLayout from '@/components/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import CardLogo from '@/components/CardLogo.astro';
 import CardSummaryRow from '@/components/CardSummaryRow.astro';
-import { getAllCards, getAllCommunities } from '@/lib/cards';
+import { formatDate, getAllCards, getAllCommunities, latestVerified } from '@/lib/cards';
 
 const [cards, communities] = await Promise.all([getAllCards(), getAllCommunities()]);
+const updated = latestVerified(cards);
 
 const offers = cards.filter((card) => card.data.referral);
 const feed = cards.slice(0, 12);
@@ -29,6 +30,9 @@ const scoreFor = (slug: string) =>
         requires. Below that you'll find a feed of the crypto cards we cover, each with its official
         sign-up link.
       </p>
+    {
+      updated && <p class="mt-3 text-xs text-slate-400">Card data last updated {formatDate(updated)}</p>
+    }
     </header>
 
     {

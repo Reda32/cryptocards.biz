@@ -3,10 +3,11 @@ import BaseLayout from '@/components/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import CompareTable from '@/components/islands/CompareTable.tsx';
 import CardSummaryRow from '@/components/CardSummaryRow.astro';
-import { getAllCards, getAllCommunities } from '@/lib/cards';
+import { formatDate, getAllCards, getAllCommunities, latestVerified } from '@/lib/cards';
 import { CURATED_PAIRS, pairSlug } from '@/lib/pairs';
 
 const [cards, communities] = await Promise.all([getAllCards(), getAllCommunities()]);
+const updated = latestVerified(cards);
 const scoreFor = (slug: string) =>
   communities.find((c) => c.data.cardSlug === slug)?.data.score ?? null;
 
@@ -35,6 +36,9 @@ const pairLinks = CURATED_PAIRS.map((pair) => {
         Pick up to four cards to compare fees, limits, cashback, KYC requirements and supported
         coins in one table. Your selection is saved as you browse and can be shared with a link.
       </p>
+    {
+      updated && <p class="mt-3 text-xs text-slate-400">Card data last updated {formatDate(updated)}</p>
+    }
     </header>
 
     <CompareTable client:load />

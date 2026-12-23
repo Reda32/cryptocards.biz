@@ -38,21 +38,32 @@ const cleanPath = (() => {
 const canonical = new URL(cleanPath, site);
 const ogImage = new URL(image, site);
 
-const fullTitle = title.includes('CryptoCards.biz') ? title : `${title} | CryptoCards.biz`;
+const BRAND_SUFFIX = ' | CryptoCards.biz';
+// Google truncates titles past ~60 characters; drop the brand suffix rather than the keywords.
+const fullTitle =
+  title.includes('CryptoCards.biz') || title.length + BRAND_SUFFIX.length > 60
+    ? title
+    : `${title}${BRAND_SUFFIX}`;
+
+// Keep descriptions within the ~160 characters search results show, cut at a word.
+const metaDescription =
+  description.length <= 160
+    ? description
+    : `${description.slice(0, 157).replace(/\s+\S*$/, '').replace(/[,;:.\s]+$/, '')}…`;
 ---
 
 <title>{fullTitle}</title>
-<meta name="description" content={description} />
+<meta name="description" content={metaDescription} />
 <link rel="canonical" href={canonical.href} />
 <link rel="alternate" hreflang="en" href={canonical.href} />
 <link rel="alternate" hreflang="x-default" href={canonical.href} />
-{noindex && <meta name="robots" content="noindex, nofollow" />}
+{noindex && <meta name="robots" content="noindex, follow" />}
 
 <!-- Open Graph -->
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content="CryptoCards.biz" />
 <meta property="og:title" content={fullTitle} />
-<meta property="og:description" content={description} />
+<meta property="og:description" content={metaDescription} />
 <meta property="og:url" content={canonical.href} />
 <meta property="og:image" content={ogImage.href} />
 <meta property="og:image:width" content="1200" />
@@ -64,7 +75,7 @@ const fullTitle = title.includes('CryptoCards.biz') ? title : `${title} | Crypto
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={fullTitle} />
-<meta name="twitter:description" content={description} />
+<meta name="twitter:description" content={metaDescription} />
 <meta name="twitter:image" content={ogImage.href} />
 
 {

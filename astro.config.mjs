@@ -8,44 +8,47 @@ import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
 import tailwindcss from '@tailwindcss/vite';
 
+import { MIN_COMPANY_CARDS, MIN_COUNTRY_CARDS, slugify } from './src/lib/indexing.mjs';
+
 /**
- * Build the set of URLs that must stay out of the sitemap: pages for cards that
- * are imported but not yet human-verified (`verified: false`, which we noindex).
+ * Build the set of URLs that must stay out of the sitemap. These match the pages
+ * that noindex themselves: unverified imported cards, coupon pages with no
+ * offer, countries pages with no country list, and thin country/company hubs.
  */
 const cardsDir = join(process.cwd(), 'src/content/cards');
 const excluded = new Set();
-const verifiedCompanySlugs = new Set();
-const unverifiedCompanySlugs = new Set();
-
-/** @param {string} name */
-const companySlug = (name) =>
-  name
-    .toLowerCase()
-    .normalize('NFKD')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
+/** @type {Map<string, number>} */
+const countryCounts = new Map();
+/** @type {Map<string, { cards: number, verified: number }>} */
+const companyCounts = new Map();
 
 for (const file of readdirSync(cardsDir).filter((f) => f.endsWith('.json'))) {
   const card = JSON.parse(readFileSync(join(cardsDir, file), 'utf8'));
-  const company = companySlug(card.company ?? '');
+  const company = slugify(card.company ?? '');
+  const entry = companyCounts.get(company) ?? { cards: 0, verified: 0 };
+  entry.cards += 1;
+  if (card.verified !== false) entry.verified += 1;
+  companyCounts.set(company, entry);
 
   if (card.verified === false) {
     excluded.add(`/cards/${card.slug}`);
     excluded.add(`/cards/${card.slug}/countries`);
-    excluded.add(`/coupons/${card.slug}`);
-    unverifiedCompanySlugs.add(company);
-  } else {
-    verifiedCompanySlugs.add(company);
   }
-  // Per-card countries pages with no country list are thin -> keep them out.
+  if (card.verified === false || !card.referral) excluded.add(`/coupons/${card.slug}`);
   if (!Array.isArray(card.countries) || card.countries.length === 0) {
     excluded.add(`/cards/${card.slug}/countries`);
   }
+  for (const country of card.countries ?? []) {
+    const slug = slugify(country);
+    countryCounts.set(slug, (countryCounts.get(slug) ?? 0) + 1);
+  }
 }
 
-// Company pages with no verified cards are thin.
-for (const company of unverifiedCompanySlugs) {
-  if (!verifiedCompanySlugs.has(company)) excluded.add(`/company/${company}`);
+for (const [slug, count] of countryCounts) {
+  if (count < MIN_COUNTRY_CARDS) excluded.add(`/countries/${slug}`);
+}
+for (const [slug, { cards, verified }] of companyCounts) {
+  if (cards < MIN_COMPANY_CARDS || verified === 0) excluded.add(`/company/${slug}`);
 }
 
 /**

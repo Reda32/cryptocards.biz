@@ -68,6 +68,13 @@ These are produced automatically from card data — no manual page files per car
 
 A card is only complete when all three render with real, non-thin content.
 
+**Indexing rules** (thresholds in `src/lib/indexing.mjs`, shared by the pages' noindex and the
+sitemap filter in `astro.config.mjs`): a coupon page is indexed only when the card has a
+`referral` offer (adding one in `/admin` makes it indexable on the next build); country hubs
+need at least 5 cards and company pages at least 2 cards; per-card countries pages need a
+country list. Thin pages still render and link (`noindex, follow`), they just stay out of the
+sitemap. Never claim we "test" cards: data comes from providers' published terms.
+
 ### 4. Content priority (internal linking)
 
 1. **Promo Codes & Coupons** — primary commercial CTA

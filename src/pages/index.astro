@@ -2,11 +2,13 @@
 import BaseLayout from '@/components/BaseLayout.astro';
 import CardSummaryRow from '@/components/CardSummaryRow.astro';
 import CardSearch from '@/components/islands/CardSearch.tsx';
-import { getAllCards, getAllCommunities } from '@/lib/cards';
+import { formatDate, getAllCards, getAllCommunities, latestVerified } from '@/lib/cards';
 import { topicsForCards } from '@/lib/topics';
 import { CURATED_PAIRS, pairSlug } from '@/lib/pairs';
 
 const [allCards, communities] = await Promise.all([getAllCards(), getAllCommunities()]);
+
+const updated = latestVerified(allCards);
 
 const scoreFor = (slug: string) =>
   communities.find((c) => c.data.cardSlug === slug)?.data.score ?? null;
@@ -66,6 +68,13 @@ const orgSchema = {
         <a href="/cards" class="btn-primary">Browse all cards</a>
         <a href="/compare" class="btn-secondary">Compare side by side</a>
       </div>
+      {
+        updated && (
+          <p class="mt-6 text-xs text-slate-400">
+            Card data last updated {formatDate(updated)}
+          </p>
+        )
+      }
     </div>
   </section>
 
