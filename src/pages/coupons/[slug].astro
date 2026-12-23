@@ -8,7 +8,8 @@ import FeesTable from '@/components/FeesTable.astro';
 import CopyCodeButton from '@/components/islands/CopyCodeButton.tsx';
 import Disclosure from '@/components/Disclosure.astro';
 import CardQr from '@/components/CardQr.astro';
-import { KYC_LABELS, formatIsoDate, formatDate } from '@/lib/cards';
+import ReviewedBy from '@/components/ReviewedBy.astro';
+import { KYC_LABELS, formatIsoDate } from '@/lib/cards';
 
 export async function getStaticPaths() {
   const cards = await getCollection('cards');
@@ -213,7 +214,7 @@ const schemas = [...(offerSchema ? [offerSchema] : []), faqSchema];
           Available countries →
         </a>
       </div>
-      <p class="mt-4 text-xs text-slate-400">Last verified {formatDate(d.lastVerified)}</p>
+      <ReviewedBy date={d.lastVerified} class="mt-4 text-xs text-slate-400" />
 
       {
         (hasOffer || d.signupUrl) && (

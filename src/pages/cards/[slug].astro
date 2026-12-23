@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { AUTHOR_SCHEMA } from '@/lib/author';
 import BaseLayout from '@/components/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import CardHeader from '@/components/CardHeader.astro';
@@ -111,11 +112,7 @@ const productSchema = {
       bestRating: 10,
       worstRating: 0,
     },
-    author: {
-      '@type': 'Organization',
-      name: 'CryptoCards.biz',
-      url: 'https://cryptocards.biz/about',
-    },
+    author: AUTHOR_SCHEMA,
     publisher: { '@type': 'Organization', name: 'CryptoCards.biz' },
     datePublished: formatIsoDate(d.lastVerified),
     dateModified: formatIsoDate(d.lastVerified),

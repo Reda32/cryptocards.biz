@@ -3,7 +3,8 @@ import CardLogo from './CardLogo.astro';
 import CtaButton from './CtaButton.astro';
 import CompareToggle from './CompareToggle.astro';
 import ScoreCircle from './ScoreCircle.astro';
-import { KYC_LABELS, formatDate, type Card } from '@/lib/cards';
+import { KYC_LABELS, type Card } from '@/lib/cards';
+import ReviewedBy from './ReviewedBy.astro';
 import { slugify } from '@/lib/taxonomy';
 
 interface Props {
@@ -44,7 +45,7 @@ const kycLabel = d.kyc ? KYC_LABELS[d.kyc.level] : null;
       </div>
 
       <p class="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">{d.summary}</p>
-      <p class="mt-3 text-xs text-slate-400">Last verified {formatDate(d.lastVerified)}</p>
+      <ReviewedBy date={d.lastVerified} />
     </div>
 
     <div class="flex shrink-0 flex-col gap-5 border-t border-slate-200 pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0 dark:border-slate-800">

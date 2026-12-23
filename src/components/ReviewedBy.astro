@@ -1,0 +1,16 @@
+---
+import { AUTHOR } from '@/lib/author';
+import { formatDate } from '@/lib/cards';
+
+interface Props {
+  date: Date;
+  class?: string;
+}
+
+const { date, class: className = 'mt-3 text-xs text-slate-400' } = Astro.props;
+---
+
+<p class={className}>
+  Reviewed by <a href={AUTHOR.path} class="font-medium text-slate-500 hover:underline dark:text-slate-300">{AUTHOR.name}</a>
+  {' · '}Last verified <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+</p>

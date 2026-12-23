@@ -1,0 +1,105 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/components/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { AUTHOR, AUTHOR_SCHEMA } from '@/lib/author';
+import { formatDate, getAllCards, latestVerified } from '@/lib/cards';
+
+const [cards, reviews] = await Promise.all([getAllCards(), getCollection('reviews')]);
+const reviewed = new Set(reviews.map((review) => review.data.cardSlug));
+const inDepth = cards
+  .filter((card) => reviewed.has(card.data.slug))
+  .sort((a, b) => b.data.lastVerified.getTime() - a.data.lastVerified.getTime());
+const updated = latestVerified(cards);
+
+const profileSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  name: `${AUTHOR.name} | CryptoCards.biz`,
+  url: AUTHOR.url,
+  ...(updated ? { dateModified: updated.toISOString().slice(0, 10) } : {}),
+  mainEntity: { ...AUTHOR_SCHEMA, description: AUTHOR.bio },
+};
+---
+
+<BaseLayout
+  title={`${AUTHOR.name}: Our Crypto Card Reviewers`}
+  description={`Meet the ${AUTHOR.name}, the editorial team that researches and verifies every crypto card review on CryptoCards.biz, and how we check our data.`}
+  schemas={[profileSchema]}
+  modifiedTime={updated}
+>
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About', href: '/about' }, { label: AUTHOR.name }]} />
+  <div class="container-page mt-6">
+    <article class="prose-page max-w-3xl">
+      <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+        {AUTHOR.name}
+      </h1>
+      <p class="mt-4 text-lg text-slate-600 dark:text-slate-300">{AUTHOR.bio}</p>
+
+      <h2>What we do</h2>
+      <p>
+        We write the reviews, promo-code pages and country pages for every card on CryptoCards.biz.
+        Each card is documented against the same checklist: fees, spending and ATM limits, identity
+        verification (KYC), supported and restricted countries, supported cryptocurrencies and card
+        variants.
+      </p>
+
+      <h2>How we check our data</h2>
+      <ul>
+        <li>
+          We take fees, limits, KYC rules and country lists from the provider’s own website, help
+          centre, documentation or terms, and link those sources at the end of each in-depth review.
+        </li>
+        <li>
+          When a provider does not publish something, we say so instead of guessing, and leave the
+          value out.
+        </li>
+        <li>
+          Every card page shows a <strong>last verified</strong> date: the day we last checked it
+          against official sources.
+        </li>
+        <li>
+          We document cards from their published terms; we do not claim to have used every card
+          ourselves.
+        </li>
+      </ul>
+
+      <h2>Editorial standards</h2>
+      <ul>
+        <li>Pros and limitations are factual and specific, not marketing claims.</li>
+        <li>
+          Our editorial score and the Community Score are kept separate. See the
+          <a href="/methodology">methodology</a>.
+        </li>
+        <li>
+          Some links earn us a commission. That never changes a card’s data or score; see our
+          <a href="/affiliate-disclosure">affiliate disclosure</a>.
+        </li>
+        <li>
+          Spotted an error? <a href="/contact">Contact us</a> with the card and the field, and we
+          will re-check it against the provider’s current terms.
+        </li>
+      </ul>
+
+      {
+        inDepth.length > 0 && (
+          <>
+            <h2>In-depth reviews</h2>
+            <p>Full reviews with linked official sources, most recently verified first:</p>
+            <ul>
+              {inDepth.map((card) => (
+                <li>
+                  <a href={`/cards/${card.data.slug}`}>{card.data.name} review</a>
+                  {' '}
+                  <span class="text-sm text-slate-500 dark:text-slate-400">
+                    (verified {formatDate(card.data.lastVerified)})
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )
+      }
+    </article>
+  </div>
+</BaseLayout>
