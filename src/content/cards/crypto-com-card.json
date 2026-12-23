@@ -2,97 +2,172 @@
   "name": "Crypto.com Card",
   "slug": "crypto-com-card",
   "company": "Crypto.com",
-  "summary": "Popular crypto card with tiered rewards based on CRO staking. Offers cashback up to 8% with higher tiers.",
+  "summary": "The Crypto.com Visa Card is a prepaid card from Crypto.com, topped up from the Crypto.com App and issued in the US, Canada, Europe, the UK, Singapore, Australia, New Zealand and Brazil. The free tier pays no rewards; paid Level Up tiers or a 12-month CRO stake unlock 1.5% to 4.5% back in CRO. Fees and limits differ by region and tier.",
   "type": [
     "virtual",
     "physical"
   ],
   "network": "visa",
   "wallets": [],
-  "features": [],
-  "rewards": {
-    "cashback": "5%",
-    "cashbackToken": "CRO",
-    "welcomeBonus": "$50",
-    "referralBonus": "$25"
-  },
-  "countries": [],
-  "restrictedCountries": [],
-  "cryptos": [
-    {
-      "symbol": "BTC",
-      "networks": []
-    },
-    {
-      "symbol": "ETH",
-      "networks": []
-    },
-    {
-      "symbol": "USDT",
-      "networks": []
-    },
-    {
-      "symbol": "USDC",
-      "networks": []
-    }
+  "features": [
+    "contactless",
+    "atm-withdrawal",
+    "rewards",
+    "multi-currency"
   ],
+  "rewards": {
+    "cashback": "0% to 4.5% back in CRO (by tier)",
+    "cashbackToken": "CRO"
+  },
+  "countries": [
+    "Australia",
+    "Austria",
+    "Belgium",
+    "Brazil",
+    "Bulgaria",
+    "Canada",
+    "Croatia",
+    "Cyprus",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Iceland",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "New Zealand",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Singapore",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Sweden",
+    "Switzerland",
+    "United Kingdom",
+    "United States"
+  ],
+  "restrictedCountries": [],
+  "cryptos": [],
   "kyc": {
-    "level": "full",
+    "level": "id",
     "email": true,
-    "phone": true,
+    "phone": false,
     "idDocument": true,
-    "proofOfAddress": true,
-    "selfie": true,
-    "notes": "Requirements as published by the provider; confirm during onboarding."
+    "proofOfAddress": false,
+    "selfie": false,
+    "notes": "You apply for the card in the Crypto.com App after completing its identity verification. Card availability depends on your country of residence (and, in the US, your state)."
   },
   "rating": 6.2,
   "pros": [
-    "No monthly fee",
-    "No foreign-exchange markup on spending",
-    "Both virtual and physical cards",
-    "5% cashback in CRO"
+    "Free entry tier with no monthly fee",
+    "Available in 31 European countries plus the US, Canada, Singapore, Australia, New Zealand and Brazil",
+    "Up to 4.5% back in CRO on higher tiers",
+    "Monthly free ATM allowance on every tier",
+    "Managed in the Crypto.com App alongside your exchange account"
   ],
   "cons": [
-    "US$50 card issuance fee",
-    "ATM fees apply (2%)",
-    "Full KYC, including proof of address, required"
+    "No rewards on the free tier",
+    "3% FX fee on non-USD spending on lower US tiers",
+    "The best rewards need a large 12-month CRO stake or a monthly subscription",
+    "Rewards are paid in CRO, a volatile token, and are capped monthly",
+    "Fees, limits and tier names differ by region"
   ],
-  "variants": [],
-  "faq": [
+  "variants": [
     {
-      "question": "Does the Crypto.com Card charge a monthly fee?",
-      "answer": "No. There is no monthly fee. Card issuance is US$50."
+      "name": "Free",
+      "price": 4.99,
+      "rewards": "0%",
+      "monthlyFee": 0,
+      "limits": "US$15,000/month total (US)",
+      "cardInfo": "Entry tier; US physical card US$4.99, 3% FX on non-USD (US)"
     },
     {
-      "question": "What are the foreign-exchange fees on the Crypto.com Card?",
-      "answer": "There is no foreign-exchange markup on spending."
+      "name": "US$4.99/month tier",
+      "rewards": "1.5% in CRO, up to US$750/month",
+      "monthlyFee": 4.99,
+      "limits": "Higher than Free",
+      "cardInfo": "Or US$49.90/year, or stake US$500 of CRO for 12 months"
     },
     {
-      "question": "What KYC does the Crypto.com Card require?",
-      "answer": "It requires a government ID plus proof of address."
+      "name": "US$29.99/month tier",
+      "rewards": "2.5% in CRO, up to US$1,500/month",
+      "monthlyFee": 29.99,
+      "limits": "Higher than Free",
+      "cardInfo": "Or US$299.90/year, or stake US$5,000 of CRO for 12 months"
     },
     {
-      "question": "Which card network and wallets does the Crypto.com Card support?",
-      "answer": "Visa."
+      "name": "US$50,000 stake tier",
+      "rewards": "3.5% in CRO, up to US$3,000/month",
+      "monthlyFee": 0,
+      "limits": "Higher tier limits",
+      "cardInfo": "Stake US$50,000 of CRO for 12 months"
+    },
+    {
+      "name": "US$500,000 stake tier",
+      "rewards": "4.5% in CRO, up to US$5,000/month, then 1%",
+      "monthlyFee": 0,
+      "limits": "Highest tier limits",
+      "cardInfo": "Stake US$500,000 of CRO for 12 months"
     }
   ],
-  "priceLabel": "Free",
+  "faq": [
+    {
+      "question": "How much does the Crypto.com Card cost?",
+      "answer": "The entry tier has no monthly fee. In the US the first physical card on the entry tier costs US$4.99 (free on other tiers). Paid tiers cost US$4.99 or US$29.99 a month, or a 12-month CRO stake from US$500 up to US$500,000."
+    },
+    {
+      "question": "How much cashback does the Crypto.com Card pay?",
+      "answer": "Nothing on the free tier. Paid tiers earn 1.5%, 2.5%, 3.5% or 4.5% back in CRO, with monthly caps from US$750 to US$5,000. Rates and caps vary by region; check the app."
+    },
+    {
+      "question": "What are the Crypto.com Card fees?",
+      "answer": "In the US, the entry tier charges 3% on non-USD purchases, 2% on ATM withdrawals above US$200 a month, and 1% (debit), 2.99% (credit) or 2.1% (PayPal) to top up. In Europe, the entry tier pays 0.2% on foreign spending within the EU/UK and 2% outside."
+    },
+    {
+      "question": "Where is the Crypto.com Card available?",
+      "answer": "In 31 European countries (EU, EEA, Switzerland and the UK), the US (state by state, not in territories), Canada, Singapore, Australia, New Zealand and Brazil. It was also announced for Latin America."
+    },
+    {
+      "question": "Is there a monthly inactivity fee?",
+      "answer": "In the US, yes: after 12 months with no card activity, a monthly inactivity fee applies (US$5.95 under the cardholder agreement effective 1 September 2026)."
+    }
+  ],
+  "priceLabel": "Free tier; paid tiers from US$4.99/month",
   "verified": true,
   "sourceUrl": "https://www.cryptocards.so/en/card/crypto-com-card",
-  "lastVerified": "2026-09-28",
+  "lastVerified": "2026-12-23",
   "logo": "/logos/imported/crypto-com-card.webp",
   "fees": {
+    "issuance": 4.99,
     "monthly": 0,
-    "issuance": 50,
-    "fx": 0,
-    "atm": "2%",
-    "topup": "Free",
-    "decline": 0
+    "fx": 3,
+    "atm": "Free up to US$200/month, then 2% (US entry tier)",
+    "topup": "Debit card 1%, credit card 2.99%, PayPal 2.1% (US)"
   },
   "limits": {
-    "dailySpend": "$25,000",
-    "monthlySpend": "$100,000",
-    "atmWithdrawal": "$2,000"
+    "dailySpend": "Not published separately (US entry tier: US$15,000/month total)",
+    "monthlySpend": "US$15,000 incl. ATM (US entry tier)",
+    "atmWithdrawal": "US$500/day, US$5,000/month (US entry tier)"
   },
-  "signupUrl": "https://crypto.com/cards"
+  "signupUrl": "https://crypto.com/cards",
+  "availabilityNotes": "Crypto.com lists 31 European countries (EU, EEA, Switzerland and the UK) where it ships the prepaid Visa Card, and runs card programmes in the US, Canada, Singapore, Australia, New Zealand and Brazil. It announced the card for Latin America in November 2024 without naming every country. In the US availability is state by state and the prepaid card is not offered in US territories such as Puerto Rico or Guam. EU cards are issued in EUR and UK cards in GBP. Crypto.com says availability can change, so check the app.",
+  "howToGet": [
+    "Download the Crypto.com App and complete identity verification.",
+    "Check that the card is offered in your country (and, in the US, your state).",
+    "Choose a tier: Free, a Level Up subscription, or a 12-month CRO stake for higher rewards.",
+    "Apply for the card in the app and order the physical card (US$4.99 for the US entry tier).",
+    "Top up the card in the app and start spending; rewards are credited in CRO."
+  ]
 }
